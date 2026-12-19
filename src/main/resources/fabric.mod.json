@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "skycommand",
+  "version": "${version}",
+  "name": "Sky Command",
+  "description": "Soutien orbital pour Minecraft : 9 stratagèmes à appeler depuis le ciel et 8 armes futuristes.",
+  "authors": ["Vous"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.skycommand.SkyCommandMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
