@@ -3,17 +3,25 @@
   "id": "skycommand",
   "version": "${version}",
   "name": "Sky Command",
-  "description": "Soutien orbital pour Minecraft : 9 stratagèmes à appeler depuis le ciel et 8 armes futuristes.",
-  "authors": ["Vous"],
+  "description": "Soutien orbital : vaisseau visible, 33 stratagèmes à code fléché, 8 armes 3D avec munitions. / Orbital support: visible gunship, 33 arrow-code stratagems, 8 3D weapons with ammo.",
+  "authors": [
+    "VOTRE_PSEUDO"
+  ],
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": ["com.skycommand.SkyCommandMod"]
+    "main": [
+      "com.skycommand.SkyCommandMod"
+    ],
+    "client": [
+      "com.skycommand.client.SkyCommandClient"
+    ]
   },
   "depends": {
     "fabricloader": ">=0.16.0",
     "minecraft": "~1.21.1",
     "java": ">=21",
     "fabric-api": "*"
-  }
+  },
+  "icon": "assets/skycommand/icon.png"
 }
