@@ -31,3 +31,58 @@ disponible dans deux onglets créatifs.
 ## Compiler
 JDK 21 requis : `./gradlew build` (Windows : `gradlew.bat build`).
 Le .jar est dans `build/libs/` (celui sans `-sources`). À placer dans `mods/` avec Fabric Loader 0.16+ et Fabric API 1.21.1.
+
+## Publication
+Voir `curseforge/GUIDE_PUBLICATION.md` (fiche, logo, résumé, changelog prêts à l'emploi).
+
+## Version 1.1
+Vaisseau visible, charges qui tombent réellement, armes 3D avec munitions (Maj + clic droit pour recharger, 1 pack de munitions).
+
+## Terminal de stratagèmes (1.2)
+Maintenez **V**, saisissez le code avec les **flèches du clavier** : une balise arrive dans l'inventaire.
+Équipez-la et lancez-la (clic droit) : le stratagème arrive là où elle atterrit.
+Il faut avoir l'objet du stratagème dans l'inventaire (Créatif : pas nécessaire).
+Codes : Lance orbitale ↑↑→↓ | Passage du Faucon →↑←↓ | Orage d'acier ↓↓→↑ | Caisse de ravitaillement ↑←→↓ |
+Tempête de feu ←←↓↑ | Rideau de fumée ↓↑↓← | Balise de soin →↓←↑ | Escouade de gardes ←↓→→ | Laser orbital →→↓←
+
+## Les 28 stratagèmes et leurs codes (version 1.3)
+| Stratagème | Code |
+|---|---|
+| Lance orbitale | ↑ ↑ → ↓ |
+| Passage du Faucon | → ↑ ← ↓ |
+| Orage d'acier | ↓ ↓ → ↑ |
+| Caisse de ravitaillement | ↑ ← → ↓ |
+| Tempête de feu | ← ← ↓ ↑ |
+| Rideau de fumée | ↓ ↑ ↓ ← |
+| Balise de soin | → ↓ ← ↑ |
+| Escouade de gardes | ← ↓ → → |
+| Laser orbital | → → ↓ ← |
+| Frappe de précision | → → ↑ ↓ ↑ |
+| Lance colossale | ↑ ↑ ↓ ↑ ← |
+| Pluie de météores | ↑ ← → ← ↑ |
+| Frappe en grappe | ↓ ← ↑ ← ↑ |
+| Tapis de bombes | → ↓ ↑ ← → |
+| Mitraillage | → ← → ↓ ← |
+| Mur de feu | ↓ ↓ ← ↑ → |
+| Onde de choc | → ← ↑ ← ↑ |
+| Puits gravitationnel | → ← ← ↓ ↓ |
+| Impulsion EMP | ↓ → ↑ ↑ ← |
+| Nuage toxique | ← → ← ← ↑ |
+| Laser balayeur | ← → ← ↓ ↑ |
+| Tourelle automatique | ↓ ← ↑ ← → |
+| Mortier automatique | ↓ → ↑ ↓ ← |
+| Dôme de bouclier | ↓ → ← ↑ → |
+| Champ de mines | ↑ → ↑ ← ← |
+| Caisse de munitions | ← ↑ ↑ ← → |
+| Caisse d'équipement | ← ↓ ← → ← |
+| Caisse médicale | ↑ → ← ↓ → |
+
+## Armes de soutien (version 1.4)
+Caisse livrée par le vaisseau : l'arme chargée + 4 packs de munitions.
+| Stratagème | Code |
+|---|---|
+| Livraison : Canon à rail | → ↓ ← ↓ → |
+| Livraison : Lance-flammes | ↓ → ↓ ← ↓ |
+| Livraison : Lance-grenades | ← ↑ ← ↓ → |
+| Livraison : Lanceur d'arcs | ↑ ↓ ↓ ← ↓ |
+| Livraison : Fusil à dispersion | ↑ → ↓ ← ← |
