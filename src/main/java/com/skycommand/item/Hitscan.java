@@ -1,9 +1,12 @@
 package com.skycommand.item;
 
+import net.minecraft.block.BlockState;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.projectile.ProjectileUtil;
+import net.minecraft.particle.BlockStateParticleEffect;
 import net.minecraft.particle.ParticleEffect;
+import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.EntityHitResult;
@@ -34,8 +37,15 @@ public final class Hitscan {
 		LivingEntity target = null;
 		if (eh != null && eh.getEntity() instanceof LivingEntity le) {
 			target = le;
-			le.timeUntilRegen = 0; // permet aux tirs rapprochés (plomb, cadence) de tous compter
+			le.timeUntilRegen = 0; // permet aux tirs rapprochés (plombs, cadence) de tous compter
 			le.damage(w.getDamageSources().playerAttack(p), damage);
+			w.spawnParticles(ParticleTypes.CRIT, hitPos.x, hitPos.y, hitPos.z, 4, 0.1, 0.1, 0.1, 0.1);
+		} else if (bh.getType() == HitResult.Type.BLOCK) {
+			// Éclats du bloc touché
+			BlockState state = w.getBlockState(bh.getBlockPos());
+			w.spawnParticles(new BlockStateParticleEffect(ParticleTypes.BLOCK, state),
+				hitPos.x, hitPos.y, hitPos.z, 8, 0.08, 0.08, 0.08, 0.05);
+			w.spawnParticles(ParticleTypes.SMOKE, hitPos.x, hitPos.y, hitPos.z, 1, 0.0, 0.0, 0.0, 0.01);
 		}
 		line(w, start.add(dir.multiply(0.8)).add(0, -0.1, 0), hitPos, trail);
 		return new Hit(hitPos, target);

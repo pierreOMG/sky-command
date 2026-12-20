@@ -1,56 +1,56 @@
 package com.skycommand.item;
 
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.TntEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.Monster;
-import net.minecraft.entity.TntEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.SwordItem;
 import net.minecraft.item.ToolMaterials;
 import net.minecraft.item.tooltip.TooltipType;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundEvents;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
 import net.minecraft.util.Rarity;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
 import java.util.List;
 
-/** Les 8 armes de Sky Command. */
+/** Les 8 armes de Sky Command. Constructeur : rareté, chargeur, rechargement, cadence, automatique, recul. */
 public final class Guns {
 	private Guns() {}
 
-	/** Tir rapide, précis, longue portée. */
+	/** Fusil automatique précis. */
 	public static class PulseRifle extends GunItem {
-		public PulseRifle() { super(5, Rarity.UNCOMMON); }
+		public PulseRifle() { super(Rarity.UNCOMMON, 30, 50, 4, true, 0.7f); }
 
 		@Override
 		protected void fire(ServerWorld w, ServerPlayerEntity p) {
-			Hitscan.shoot(w, p, p.getRotationVec(1.0f), 60, 6.0f, ParticleTypes.ELECTRIC_SPARK);
-			sound(w, p, SoundEvents.ENTITY_BLAZE_SHOOT, 0.4f, 2.0f);
+			Hitscan.shoot(w, p, p.getRotationVec(1.0f), 70, 6.0f, ParticleTypes.ELECTRIC_SPARK);
+			sound(w, p, SoundEvents.ENTITY_BLAZE_SHOOT, 0.5f, 2.0f);
 		}
 	}
 
-	/** Arme de poing : faible portée, cadence correcte. */
+	/** Arme de poing, semi-automatique. */
 	public static class Sidearm extends GunItem {
-		public Sidearm() { super(8, Rarity.COMMON); }
+		public Sidearm() { super(Rarity.COMMON, 12, 30, 7, false, 1.2f); }
 
 		@Override
 		protected void fire(ServerWorld w, ServerPlayerEntity p) {
-			Hitscan.shoot(w, p, p.getRotationVec(1.0f), 35, 4.0f, ParticleTypes.CRIT);
-			sound(w, p, SoundEvents.ENTITY_ARROW_SHOOT, 0.5f, 1.6f);
+			Hitscan.shoot(w, p, p.getRotationVec(1.0f), 40, 4.5f, ParticleTypes.CRIT);
+			sound(w, p, SoundEvents.ENTITY_ARROW_SHOOT, 0.6f, 1.6f);
 		}
 	}
 
-	/** 8 plombs, dévastateur de près. */
+	/** 8 plombs, très fort de près. */
 	public static class ScatterGun extends GunItem {
-		public ScatterGun() { super(25, Rarity.UNCOMMON); }
+		public ScatterGun() { super(Rarity.UNCOMMON, 6, 60, 25, false, 4.0f); }
 
 		@Override
 		protected void fire(ServerWorld w, ServerPlayerEntity p) {
@@ -65,7 +65,7 @@ public final class Guns {
 
 	/** Décharge électrique qui rebondit sur 3 monstres proches. */
 	public static class ArcCaster extends GunItem {
-		public ArcCaster() { super(20, Rarity.RARE); }
+		public ArcCaster() { super(Rarity.RARE, 12, 60, 18, false, 1.5f); }
 
 		@Override
 		protected void fire(ServerWorld w, ServerPlayerEntity p) {
@@ -87,7 +87,7 @@ public final class Guns {
 
 	/** Un seul tir très puissant, portée énorme, repousse la cible. */
 	public static class RailCannon extends GunItem {
-		public RailCannon() { super(70, Rarity.EPIC); }
+		public RailCannon() { super(Rarity.EPIC, 3, 90, 70, false, 6.0f); }
 
 		@Override
 		protected void fire(ServerWorld w, ServerPlayerEntity p) {
@@ -103,7 +103,7 @@ public final class Guns {
 
 	/** Cône de flammes : maintenez le clic droit. */
 	public static class Flamethrower extends GunItem {
-		public Flamethrower() { super(4, Rarity.RARE); }
+		public Flamethrower() { super(Rarity.RARE, 100, 80, 2, true, 0.0f); }
 
 		@Override
 		protected void fire(ServerWorld w, ServerPlayerEntity p) {
@@ -125,7 +125,7 @@ public final class Guns {
 
 	/** Lance une grenade qui explose après 1,5 s. */
 	public static class GrenadeLauncher extends GunItem {
-		public GrenadeLauncher() { super(40, Rarity.RARE); }
+		public GrenadeLauncher() { super(Rarity.RARE, 4, 70, 40, false, 3.0f); }
 
 		@Override
 		protected void fire(ServerWorld w, ServerPlayerEntity p) {
